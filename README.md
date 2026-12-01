@@ -1,389 +1,572 @@
-# NetPhoenix: An Automated Self-Healing Network for Fault Detection and Recovery
+# NetPhoenix – An Automated Self-Healing Network for Fault Detection and Recovery
 
 **Final-Year Major Project | B.Tech Computer Science and Engineering**
 
-NetPhoenix is a group project focused on improving network reliability through redundancy, failure detection and network automation. The project uses virtualized VyOS routers in EVE-NG, OSPF routing and Python-based automation to monitor network conditions and identify link failures.
+NetPhoenix is a virtualized network automation project developed to demonstrate how network failures can be detected and recovered automatically with the help of Python.
 
-The network is designed with redundant paths so that communication can continue if one link becomes unavailable. Python and Netmiko are used to connect to the routers over SSH, collect network information, monitor interface status, detect failures and perform recovery actions.
+The project uses two VyOS routers connected through two separate Ethernet links. OSPF is configured to provide dynamic routing and an alternate path when one of the links fails. Python, along with the Netmiko library, is used to connect to the routers through SSH, monitor interface conditions, detect failures and perform recovery operations.
 
-The project is being developed and tested in a virtual environment using VMware Workstation Pro and EVE-NG. No physical networking hardware is required.
+The complete network is built and tested using EVE-NG and VMware Workstation Pro. The project does not require physical routers or switches.
 
-> **Current progress:** The virtual network, OSPF routing, SSH connectivity, Python-based monitoring, interface failure detection, failure logging and automated recovery have been implemented and tested. Further testing and Wireshark analysis are planned.
+**Project status:** The virtual network, redundant links, OSPF routing, SSH connectivity, Python-based monitoring, failure detection, automated recovery, event logging and Wireshark packet inspection have been implemented and tested.
 
 ---
 
-## 1. Project Overview
+## 1. Introduction
 
-In a computer network, a link failure can interrupt communication if there is no alternative path available. Network administrators usually need to identify the problem and take corrective action.
+In a computer network, a link or device failure can interrupt communication between connected systems. In a traditional network, an administrator may need to identify the failed link, access the router and perform the necessary configuration changes manually.
 
-NetPhoenix aims to reduce this manual effort by combining redundant network paths with Python-based monitoring and automation.
+NetPhoenix is an attempt to reduce this manual effort by combining network redundancy with Python-based automation.
 
-The project currently uses two VyOS routers, R1 and R2, connected through two Ethernet links. OSPF is configured to provide dynamic routing between them.
+The project uses OSPF to maintain routing information between two VyOS routers. Both routers have two separate connections between them. If one connection becomes unavailable, the other connection provides an alternate path for communication.
 
-Python scripts using Netmiko connect to both routers through SSH. They collect router information, check interface status and identify failures. When a monitored interface is detected as DOWN, the recovery script can perform a recovery action and verify whether the interface has returned to the UP state.
+Python scripts connect to the routers using SSH and Netmiko. They periodically check the interface status and identify whether a monitored interface is UP or DOWN. When a failure is detected, the recovery mechanism performs the required configuration action and verifies the interface status again.
+
+The project also maintains logs of monitoring and recovery activities. Wireshark is used to inspect OSPF packets exchanged between the routers.
 
 ## 2. Project Objectives
 
-- Build a virtual network using EVE-NG and VyOS.
-- Configure IP addressing and OSPF routing.
-- Establish redundant links between routers.
-- Simulate network link failures.
-- Configure SSH access for remote router management.
-- Use Python and Netmiko to monitor network devices.
-- Identify interfaces in UP or DOWN states.
-- Generate alerts and maintain failure logs.
-- Implement automated recovery through Python.
-- Verify connectivity and interface status after recovery.
-- Analyse OSPF behaviour during failures using Wireshark.
+The main objectives of NetPhoenix are:
 
-## 3. Technologies Used
+- To design and implement a redundant network using virtual routers.
+- To configure IPv4 addressing on router interfaces.
+- To implement OSPF dynamic routing between routers.
+- To provide an alternate network path in case of link failure.
+- To configure SSH access for remote router management.
+- To establish communication between Windows and the virtual routers through a management network.
+- To develop Python scripts for monitoring router interfaces.
+- To detect interface failures automatically.
+- To generate alerts when an interface goes down.
+- To implement automated recovery using Python and Netmiko.
+- To verify the interface status after performing recovery.
+- To maintain logs of network monitoring and recovery events.
+- To capture and inspect OSPF traffic using tcpdump and Wireshark.
+
+## 3. Technologies and Tools Used
 
 | Technology | Purpose |
 |---|---|
-| EVE-NG Community Edition | Virtual network topology and lab environment |
-| VMware Workstation Pro | Running the EVE-NG virtual machine |
-| VyOS | Router configuration and routing |
-| IPv4 and subnetting | Interface addressing |
-| OSPF | Dynamic routing and redundant paths |
-| SSH / OpenSSH | Remote router access |
-| Python 3 | Monitoring and automation scripts |
-| Netmiko | Connecting to and managing VyOS routers through SSH |
-| Wireshark | Packet capture and planned OSPF analysis |
-| Windows Command Prompt | Running Python scripts and SSH commands |
-| Git and GitHub | Version control and project documentation |
+| EVE-NG Community Edition | Creating and running the virtual network topology |
+| VMware Workstation Pro | Hosting the EVE-NG virtual machine |
+| VyOS | Router operating system and network configuration |
+| IPv4 | Assigning addresses to router interfaces |
+| OSPF | Dynamic routing and alternate path selection |
+| SSH / OpenSSH | Secure remote access to routers |
+| Python 3 | Network monitoring and automation |
+| Netmiko | Executing router commands through SSH |
+| tcpdump | Capturing OSPF packets |
+| Wireshark | Inspecting captured network traffic |
+| Visual Studio Code | Writing and editing Python scripts |
+| PowerShell | Running scripts and transferring packet captures |
+| Git and GitHub | Maintaining project code, screenshots and documentation |
 
-## 4. Network Topology
+## 4. System and Development Environment
 
-The lab contains two VyOS routers, R1 and R2, connected through two independent Ethernet links.
+The project was developed on a Windows laptop using VMware Workstation Pro and EVE-NG.
 
-![NetPhoenix Network Topology](screenshots/net-topology.png)
+### Hardware configuration
 
-*Figure 1: Virtual network topology created in EVE-NG.*
+| Component | Configuration |
+|---|---|
+| Laptop | Acer Nitro 5 |
+| Processor | Intel Core i5-13420H |
+| RAM | 16 GB |
+| Graphics | NVIDIA RTX 4050 |
+| Operating System | Windows 11 Home |
+| Available storage | Approximately 210 GB at the beginning of development |
 
-### IP Addressing
+### Software configuration
 
-| Router | Interface | IP Address |
-|---|---|---|
-| R1 | eth0 | 10.0.12.1/30 |
-| R2 | eth0 | 10.0.12.2/30 |
-| R1 | eth1 | 10.0.13.1/30 |
-| R2 | eth1 | 10.0.13.2/30 |
+| Software | Version / Configuration |
+|---|---|
+| VMware Workstation Pro | 17.6.4 |
+| EVE-NG Community Edition | 6.2.0-4 |
+| VyOS | Rolling release – 17 October 2026 |
+| Python | 3.13.3 |
+| Netmiko | Installed using pip |
+| Wireshark | Installed on Windows |
+| Visual Studio Code | Used for Python development |
 
-The two links use separate `/30` subnets.
+The EVE-NG virtual machine was configured with 6 GB RAM, 4 virtual CPUs and a 60 GB virtual disk.
 
-### Management Network
+## 5. Network Topology and Design
 
-A separate management network using EVE-NG Cloud0 was added to provide access to the routers from Windows.
+The main network consists of two VyOS routers, R1 and R2. Both routers are connected through two separate Ethernet links.
 
-| Router | Management Interface | IP Address |
-|---|---|---|
-| R1 | eth2 | 192.168.135.200 |
-| R2 | eth2 | 192.168.135.201 |
+Instead of relying on a single connection, the topology provides an alternate connection between the routers. This allows communication to continue through the second link if the first link becomes unavailable.
 
-SSH was enabled on both routers, and remote login was successfully tested from Windows.
+<figure>
+  <img src="screenshots/net-topology.png" alt="NetPhoenix network topology" />
+</figure>
 
-## 5. OSPF Configuration and Connectivity Testing
+*Figure 1: Network topology created in EVE-NG.*
 
-OSPF was configured on both routers in Area 0 using the two connected link subnets.
+### 5.1 Router Connections
 
-The following network statements were used:
+The routers are connected as follows:
+
+| Connection | R1 Interface | R2 Interface | Network |
+|---|---|---|---|
+| Primary Link | eth0 | eth0 | 10.0.12.0/30 |
+| Alternate Link | eth1 | eth1 | 10.0.13.0/30 |
+| Management | eth2 | eth2 | 192.168.135.0/24 |
+
+The two router-to-router connections are independent of each other. The management interfaces are connected separately through the EVE-NG Cloud0 management network.
+
+### 5.2 IP Addressing Scheme
+
+The following IPv4 addresses were configured on the router interfaces:
+
+| Router | Interface | IP Address | Purpose |
+|---|---|---|---|
+| R1 | eth0 | 10.0.12.1/30 | Primary router link |
+| R2 | eth0 | 10.0.12.2/30 | Primary router link |
+| R1 | eth1 | 10.0.13.1/30 | Alternate router link |
+| R2 | eth1 | 10.0.13.2/30 | Alternate router link |
+| R1 | eth2 | 192.168.135.200/24 | Management access |
+| R2 | eth2 | 192.168.135.201/24 | Management access |
+
+Both router-to-router links use a `/30` subnet because each link requires only two usable host addresses.
+
+The management network uses a separate subnet so that the Windows system can communicate with the routers without interfering with the OSPF links.
+
+### 5.3 Purpose of the Management Network
+
+The management network was added to allow Python scripts running on Windows to access the routers.
+
+The management interfaces are connected to the EVE-NG Cloud0 network. This provides a separate path for SSH communication.
+
+The following addresses are used by the Python monitoring scripts:
+
+- R1: `192.168.135.200`
+- R2: `192.168.135.201`
+
+This separation makes it possible to manage the routers even while testing failures on the router-to-router links.
+
+## 6. OSPF Configuration and Redundant Routing
+
+OSPF (Open Shortest Path First) was configured on both routers in Area 0.
+
+Both router-to-router networks were included in the OSPF configuration. This allows the routers to exchange routing information through their connected interfaces.
+
+The following commands were used on both routers:
 
 ```bash
+configure
+
 set protocols ospf area 0 network 10.0.12.0/30
 set protocols ospf area 0 network 10.0.13.0/30
+
+commit
+save
 ```
 
-Configuration was committed and saved. OSPF neighbor information was checked using:
+OSPF neighbor information was checked using:
 
 ```bash
 run show ip ospf neighbor
 ```
 
-![OSPF Neighbors Before Failover](screenshots/progress-report-1/ospf-neighbors-before-failover.png)
+The interface and routing configuration was also checked to confirm that the links were operational.
 
-*Figure 2: OSPF neighbor information before the failure experiment.*
+### Why OSPF was used
 
-Ping tests were also performed to verify communication between the routers.
+OSPF was selected because it supports dynamic routing and can recalculate routes when the network topology changes.
 
-![Ping Before Failover](screenshots/progress-report-1/ping-before-failover.png)
+In this project, the two connections between R1 and R2 provide alternate paths. When one link becomes unavailable, OSPF can use the remaining available path.
 
-*Figure 3: Initial connectivity test.*
+This reduces the need to manually configure a new route every time a link failure occurs.
 
-## 6. SSH Configuration and Remote Access
+### Initial connectivity testing
 
-SSH was enabled on both VyOS routers to allow remote management.
+Before performing failure experiments, connectivity between the routers was tested using ping.
 
-The SSH service was configured using:
+For example, R2 was used to test the R1 interface addresses:
 
 ```bash
+run ping 10.0.12.1
+run ping 10.0.13.1
+```
+
+The initial tests confirmed connectivity over both links.
+
+## 7. SSH Configuration and Remote Router Access
+
+SSH was configured on both VyOS routers so that Python could connect to them remotely.
+
+The following commands were used:
+
+```bash
+configure
+
 set service ssh port 22
+
 commit
 save
 ```
 
-Connectivity was tested from Windows Command Prompt using:
+The SSH connections were tested from Windows using PowerShell:
 
-```cmd
+```powershell
 ssh vyos@192.168.135.200
 ssh vyos@192.168.135.201
 ```
 
-Both routers accepted SSH connections successfully.
+After establishing SSH connectivity, the routers could be accessed from Windows without opening their EVE-NG consoles.
 
-![SSH Connectivity](screenshots/progress-report-2/ssh-connectivity-r1-r2.jpeg)
+This was an important step because the Python scripts use SSH to execute commands and retrieve information from both routers.
 
-*Figure 4: Successful SSH login to R1 and R2 from Windows.*
+## 8. Python and Netmiko Implementation
 
-## 7. Python and Netmiko Implementation
+Python was selected for the automation part of the project. Netmiko was used because it provides a convenient way to establish SSH connections and execute commands on network devices.
 
-After establishing SSH access, Python and Netmiko were used to communicate with the routers.
+The Python scripts were developed in Visual Studio Code.
 
-Netmiko allows the Python scripts to establish SSH sessions and execute commands on the VyOS devices.
+The implementation was divided into different tasks so that monitoring, failure detection and recovery could be tested separately before running the complete monitoring process.
 
-The project includes three main Python scripts.
+### 8.1 Establishing SSH Connections Using Netmiko
 
-### 7.1 Router Monitoring Script
+The first task was to establish Python-based SSH connections to both routers.
 
-File: `scripts/monitor.py`
+The script uses the router management IP addresses and login credentials to create SSH sessions.
 
-The first script connects to both routers and retrieves their OSPF neighbor information.
+The connection process involves:
 
-The script:
+1. Defining the router connection details.
+2. Establishing an SSH connection to R1.
+3. Establishing an SSH connection to R2.
+4. Executing router commands.
+5. Retrieving the command output.
+6. Closing the SSH sessions.
 
-- Establishes SSH connections to R1 and R2.
-- Uses Netmiko to execute router commands.
-- Retrieves OSPF neighbor information.
-- Displays the output in Windows Command Prompt.
-- Disconnects after collecting the information.
+The connection was tested by retrieving OSPF neighbor information from both routers.
 
-![Netmiko Both Routers](screenshots/progress-report-2/netmiko-both-routers.jpeg)
+This confirmed that Python could communicate with the routers and execute commands remotely.
 
-*Figure 5: Python successfully connecting to both routers and retrieving OSPF neighbor information.*
+*Figure 2: Python and Netmiko successfully connecting to R1 and R2.*
 
-### 7.2 Interface Failure Detection Script
+### 8.2 Router and Interface Monitoring
 
-File: `scripts/failure_detection.py`
+After testing SSH connectivity, the next task was to monitor the router interfaces.
 
-The second script monitors the Ethernet interfaces on both routers.
+The script checks the Ethernet interfaces on both routers:
 
-The monitored interfaces are:
+| Router | Interfaces Monitored |
+|---|---|
+| R1 | eth0, eth1 |
+| R2 | eth0, eth1 |
 
-- R1: eth0 and eth1
-- R2: eth0 and eth1
+The monitoring process retrieves the interface information from the routers and checks the operational state.
 
-The script connects to each router using Netmiko, retrieves interface information and checks whether the interface state is UP or DOWN.
+The script identifies whether the interface is UP or DOWN and displays the result in the terminal.
 
-If an interface is detected as DOWN, an alert is displayed. The script also records monitoring results and detected failures in a log file.
+This provides a basic view of the network's condition without requiring the administrator to log in to each router manually.
 
-![Normal Interface Monitoring](screenshots/progress-report-2/normal-interface-monitoring.jpeg)
+*Figure 3: Normal interface monitoring when the network links are operational.*
 
-*Figure 6: Python interface monitoring when the network links are operational.*
+### 8.3 Failure Detection
 
-![Python Failure Detection](screenshots/progress-report-2/python-failure-detection.jpeg)
+The next task was to identify when a monitored interface becomes unavailable.
 
-*Figure 7: Python detecting a failed interface and generating an alert.*
+The failure detection script checks the interface status and looks for a DOWN state.
 
-### 7.3 NetPhoenix Automated Recovery Script
+When an interface is detected as DOWN:
 
-File: `scripts/netphoenix_test.py`
+- The router and affected interface are identified.
+- A failure alert is generated.
+- The event is recorded in the log file.
+- The failure information is made available to the recovery process.
 
-The third script brings together router monitoring, failure detection and automated recovery.
+The interface output parsing was also tested and corrected to recognise the VyOS interface status properly.
 
-It connects to both routers through SSH and checks the status of their interfaces.
+During testing, R1 eth0 was manually disabled to simulate a link failure. The Python script successfully identified the DOWN state.
 
-When R1's eth0 interface is detected as DOWN, the script:
+*Figure 4: Python detecting an interface failure and generating an alert.*
 
-1. Identifies the affected interface.
-2. Generates a failure alert.
-3. Starts the recovery process.
-4. Connects to the router and removes the interface's disabled configuration.
-5. Commits the configuration change.
-6. Checks the interface status again.
-7. Reports whether the interface has been restored.
+### 8.4 Continuous Monitoring
 
-The script also checks R2 and confirms its interface status.
+The main monitoring script runs continuously and checks both routers at regular intervals.
 
-![Automated Recovery](screenshots/progress-report-3/automated-recovery.jpeg)
+The monitoring cycle follows this sequence:
 
-*Figure 8: Python performing the automated recovery action on R1.*
+1. Start the NetPhoenix monitoring process.
+2. Connect to R1 using SSH.
+3. Check the monitored interfaces.
+4. Connect to R2 using SSH.
+5. Check its monitored interfaces.
+6. Identify any failed interfaces.
+7. Start recovery when a failure is detected.
+8. Record the monitoring results.
+9. Wait for the next monitoring interval.
+10. Repeat the process until the user stops the script.
 
-![Recovery Verification](screenshots/progress-report-3/recovery-verification.jpeg)
+A monitoring interval of 10 seconds was used during testing.
 
-*Figure 9: Verification showing that R1's eth0 interface has returned to the UP state.*
+This makes it possible to observe changes in interface status while the script is running.
 
-**Note:** The recovery experiment was performed in the virtual lab by manually disabling an interface. The Python script then detected the disabled interface and restored its configuration. This demonstrates the recovery process in the current test environment.
+## 9. Automated Recovery Mechanism
 
-## 8. Manual Failure and Alternate-Path Testing
+The automated recovery mechanism is the main part of the NetPhoenix project.
 
-A link-failure experiment was performed to check whether communication could continue when one of the two links was disabled.
+The purpose of this component is not only to identify a failure but also to perform a corrective action through Python.
 
-The test was carried out as follows:
+For the implementation, a disabled router interface was used to simulate a failure.
 
-1. Verified that both links were operational.
-2. Disabled R1's eth0 interface.
-3. Checked the interface status.
-4. Confirmed that the alternate link was still available.
-5. Tested connectivity through the alternate link.
-6. Restored the original interface.
+### 9.1 Failure Simulation
 
-The alternate-path connectivity test was performed from R2 using:
+The primary link was disabled manually on R1 using the VyOS configuration:
+
+```bash
+configure
+
+set interfaces ethernet eth0 disable
+
+commit
+save
+```
+
+After the interface was disabled, the Python monitoring script detected that R1 eth0 was DOWN.
+
+This was used as the starting point for testing the recovery mechanism.
+
+### 9.2 Automated Recovery Process
+
+When the monitoring script detects that R1 eth0 is DOWN, it performs the following steps:
+
+1. Identifies R1 as the affected router.
+2. Identifies eth0 as the failed interface.
+3. Records the failure event.
+4. Establishes an SSH connection to R1 using Netmiko.
+5. Enters configuration mode.
+6. Removes the disabled configuration from eth0.
+7. Commits the configuration.
+8. Checks the interface status again.
+9. Records the recovery result.
+
+The configuration action used to restore the interface is:
+
+```bash
+delete interfaces ethernet eth0 disable
+commit
+```
+
+The Python script performs the required commands through Netmiko instead of requiring the administrator to enter them manually.
+
+### 9.3 Recovery Verification
+
+After the recovery action, the script checks the interface status again.
+
+If the interface returns to the UP state, the script records that recovery was successful.
+
+This verification is important because executing a configuration command does not automatically guarantee that the network has returned to its expected condition.
+
+The recovery process therefore includes both the configuration action and a status check.
+
+*Figure 5: Automated failure detection and recovery process.*
+
+*Figure 6: Recovery result and interface status verification.*
+
+### 9.4 Role of OSPF During Recovery
+
+There are two separate functions in the project:
+
+- **OSPF:** Maintains routing information and selects an available route when the network topology changes.
+- **Python and Netmiko:** Monitor interface conditions, detect predefined failures and perform the configured recovery action.
+
+During a failure, OSPF handles routing over the available path. Python handles the monitoring and recovery operations.
+
+This combination is the main idea behind NetPhoenix.
+
+## 10. Manual Link Failure and Alternate-Path Testing
+
+Before testing the automated recovery function, a manual link-failure experiment was performed.
+
+The purpose was to check whether the network could maintain connectivity when one of the two router links was disabled.
+
+### Test procedure
+
+1. Both router links were configured and checked.
+2. Initial connectivity was verified.
+3. R1 eth0 was disabled.
+4. The interface state was checked.
+5. Connectivity through the second link was tested.
+6. The original interface was restored.
+
+The alternate connection used the network `10.0.13.0/30`.
+
+The connectivity test was performed from R2:
 
 ```bash
 run ping 10.0.13.1
 ```
 
-The test produced the following result:
+### Test result
 
-- Packets transmitted: 9
-- Packets received: 9
-- Packet loss: 0%
+| Test | Result |
+|---|---|
+| Primary link disabled | Successful |
+| Alternate link available | Yes |
+| Ping to R1 through alternate link | Successful |
+| Packets transmitted | 9 |
+| Packets received | 9 |
+| Packet loss | 0% |
 
-![Manual Failure Test](screenshots/progress-report-3/manual-failure-test.jpeg)
+The test confirmed that communication could continue through the alternate link while the primary link was disabled.
 
-*Figure 10: Manual link-failure experiment in the VyOS router.*
+*Figure 7: Manual link failure experiment.*
 
-The test confirmed that the alternate link could carry traffic while R1 eth0 was disabled. OSPF handled routing over the available path.
+## 11. Logging and Monitoring Records
 
-## 9. Failure Logging
+Logging was implemented to maintain a record of the monitoring process.
 
-The project also maintains logs of monitoring and recovery activities.
-
-The log file is stored at:
+The log file is stored in:
 
 ```text
 logs/netphoenix.log
 ```
 
-The logs help keep track of events such as:
+The script records information such as:
 
-- Starting the NetPhoenix monitoring process.
-- Connecting to R1 and R2.
-- Checking interface status.
-- Detecting a failed interface.
-- Starting the recovery process.
-- Verifying the interface after recovery.
-- Completing the monitoring process.
+- NetPhoenix startup and shutdown.
+- SSH connection attempts.
+- Successful router authentication.
+- Router and interface details.
+- Interface UP and DOWN states.
+- Failure alerts.
+- Recovery operations.
+- Recovery verification.
+- Completion of monitoring cycles.
 
-![Logging Output](screenshots/progress-report-3/logging-output.jpeg)
+The log entries include timestamps and event levels such as INFO and WARNING.
 
-*Figure 11: NetPhoenix logging output showing monitoring and recovery events.*
+For example, a normal monitoring cycle records that both routers were checked and that their monitored interfaces were UP.
 
-## 10. Troubleshooting and Issues Faced
+When a failure occurs, the log records the detected failure and the recovery activity.
 
-Several configuration and connectivity issues were encountered during development.
+This makes it easier to review what happened during an experiment without relying only on the terminal output.
 
-### 10.1 OSPF Neighbor and Routing Issues
+*Figure 8: NetPhoenix log showing monitoring and router connection events.*
 
-During initial configuration, OSPF neighbor formation and routing status required troubleshooting.
+## 12. OSPF Packet Capture and Wireshark Analysis
 
-The following checks were performed:
+Packet capture was performed to observe the OSPF traffic exchanged between the routers.
 
-- Verified interface IP addresses.
-- Checked OSPF network statements.
-- Inspected router IDs and neighbor information.
-- Rechecked connectivity after configuration changes.
+The capture was taken directly on R1 using tcpdump.
 
-### 10.2 Interface and Connectivity Testing
+The following command was used:
 
-Ping tests were initially used to verify communication between the routers.
+```bash
+sudo tcpdump -i eth0 -nn -w /config/netphoenix-ospf.pcap 'ip proto 89'
+```
 
-During the failure experiment, the original link was disabled and the alternate path was tested separately. This helped confirm that the remaining link could carry traffic.
+Here:
 
-### 10.3 EVE-NG Console Access
+- `tcpdump` is used to capture packets.
+- `-i eth0` selects the router interface.
+- `-nn` prevents address and port name resolution.
+- `-w` saves the captured packets to a file.
+- `ip proto 89` filters OSPF traffic.
 
-The router consoles initially required additional Windows console-client configuration. The EVE-NG console client was installed and configured to access the VyOS terminals.
+The capture file was checked on R1 and then transferred to Windows using SCP.
 
-### 10.4 Management Network Connectivity
+```powershell
+scp -O vyos@192.168.135.200:/config/netphoenix-ospf.pcap .
+```
 
-The Cloud0 management connection initially caused problems.
+The downloaded PCAP file was opened in Wireshark.
 
-Troubleshooting included:
+### Observations
 
-- Checking the EVE-NG management bridge.
-- Inspecting the bridge's connected interfaces.
-- Checking router interface addresses.
-- Inspecting the ARP table from Windows.
-- Capturing ARP requests using `tcpdump`.
-- Checking connectivity between Windows and the router management interfaces.
+The capture showed OSPF Hello packets exchanged between the two routers.
 
-After configuring the management addresses and checking the network connection, Windows was able to ping both routers and establish SSH sessions.
+The following details were visible:
 
-### 10.5 Netmiko Connection Error
-
-The first Python monitoring script produced an error because an unsupported `name` parameter was passed to Netmiko.
-
-The router information was separated from the connection parameters, and the script was corrected.
-
-After the change, Python successfully connected to both routers and retrieved OSPF neighbor information.
-
-### 10.6 Interface Status Detection
-
-The initial failure detection script returned UNKNOWN for all interfaces because its output parsing did not correctly recognise the VyOS interface response.
-
-The script was updated to search the complete command output for the interface state.
-
-After this correction, it successfully identified interfaces as UP and detected R1 eth0 as DOWN during the failure experiment.
-
-### 10.7 Automated Recovery Testing
-
-During the recovery stage, the Python script was tested with an interface that had been manually disabled.
-
-The script detected the DOWN state, executed the recovery configuration through Netmiko and checked the interface again.
-
-The interface was successfully restored to the UP state.
-
-## 11. Current Implementation Status
-
-| Component | Status |
+| Field | Observed Value |
 |---|---|
-| EVE-NG virtual lab | Completed |
-| Two VyOS routers | Completed |
-| Redundant Ethernet links | Completed |
-| IPv4 addressing | Completed |
-| OSPF Area 0 configuration | Completed |
-| SSH access to both routers | Completed |
-| Python and Netmiko setup | Completed |
-| OSPF information collection | Completed |
-| Four-interface monitoring | Completed |
-| UP/DOWN failure detection | Completed |
-| Failure alerts | Completed |
-| Failure event logging | Completed |
-| Manual failure simulation | Tested |
-| Alternate-path connectivity | Tested successfully |
-| Python-controlled interface recovery | Implemented and tested |
-| Recovery verification | Tested successfully |
-| Continuous monitoring improvements | Further work |
-| Wireshark packet analysis | Pending |
-| Recovery-time and performance evaluation | Pending |
+| Source IP | 10.0.12.1 / 10.0.12.2 |
+| Destination IP | 224.0.0.5 |
+| Protocol | OSPF |
+| IP Protocol Number | 89 |
+| Packet Information | Hello Packet |
 
-## 12. Work Planned
+The multicast address `224.0.0.5` is used by OSPF routers to send packets to all OSPF routers on the local network.
 
-The next stage of development will focus on further testing and analysing the network.
+Inspecting these packets helped verify that OSPF protocol traffic was being exchanged between the routers.
 
-### Monitoring and Recovery Improvements
+*Figure 9: OSPF packet capture using tcpdump.*
 
-- Improve continuous Python-based monitoring.
-- Test different interface-failure scenarios.
-- Check the reliability of failure detection and recovery.
-- Record recovery events and results.
-- Measure recovery time and packet loss.
+*Figure 10: OSPF Hello packets inspected in Wireshark.*
 
-### Wireshark Analysis
+## 13. Problems Faced During Implementation
 
-- Capture normal OSPF traffic.
-- Capture traffic during a link failure.
-- Observe OSPF convergence.
-- Capture traffic after link restoration.
-- Compare packet behaviour during the experiments.
+A few problems were encountered while setting up and testing the project.
 
-### Final Testing and Documentation
+### 13.1 OSPF Configuration and Neighbor Checks
 
-- Repeat link-failure experiments.
-- Evaluate the recovery process.
-- Document project limitations.
-- Prepare final observations and results.
+Initially, OSPF configuration and neighbor information required repeated checking.
 
-## 13. Repository Structure
+The router interfaces, IP addresses, network statements and router IDs were inspected to identify configuration issues.
+
+### 13.2 EVE-NG Console Access
+
+The router consoles did not initially open as expected from the browser.
+
+The EVE-NG console client was installed and configured on Windows. After that, the VyOS router terminals could be accessed through the topology.
+
+### 13.3 Management Network Connectivity
+
+The Cloud0 management connection initially did not provide the expected connectivity.
+
+The management interface addresses and network connection were checked. Connectivity was tested using ping and ARP inspection before SSH was configured.
+
+### 13.4 Netmiko Connection Error
+
+During the initial Python implementation, a connection error occurred because an unsupported parameter was passed to Netmiko.
+
+The connection details were corrected, and the script was tested again. After the correction, both routers could be accessed successfully.
+
+### 13.5 Interface Status Detection
+
+The first version of the failure detection script did not correctly identify the interface state from the VyOS command output.
+
+The output parsing was modified to recognise the interface status. After the correction, the script could identify both UP and DOWN states.
+
+### 13.6 Packet Capture File Transfer
+
+The OSPF capture was initially saved in the router's configuration directory. The file location was checked using Linux commands before transferring it to Windows.
+
+SCP was then used to copy the PCAP file successfully.
+
+## 14. Project Implementation Status
+
+The following table summarises the work completed so far.
+
+| Task | Description | Status |
+|---|---|---|
+| Virtual lab setup | Installed and configured EVE-NG | Completed |
+| Router installation | Installed two VyOS routers | Completed |
+| Network topology | Connected routers using two Ethernet links | Completed |
+| IP configuration | Assigned IPv4 addresses to router interfaces | Completed |
+| OSPF configuration | Configured Area 0 on both routers | Completed |
+| Connectivity testing | Tested both router links using ping | Completed |
+| Management network | Connected routers through Cloud0 | Completed |
+| SSH configuration | Enabled remote SSH access | Completed |
+| Netmiko setup | Installed Python and Netmiko | Completed |
+| Remote command execution | Retrieved router information through Python | Completed |
+| Interface monitoring | Monitored eth0 and eth1 on both routers | Completed |
+| Failure detection | Identified DOWN interface states | Completed |
+| Failure alerts | Generated alerts for detected failures | Completed |
+| Manual failure simulation | Disabled the primary link for testing | Completed |
+| Alternate-path testing | Verified communication through the second link | Completed |
+| Automated recovery | Restored a disabled interface through Python | Completed |
+| Recovery verification | Checked interface state after recovery | Completed |
+| Logging | Recorded monitoring and recovery events | Completed |
+| Packet capture | Captured OSPF traffic using tcpdump | Completed |
+| Wireshark inspection | Opened and inspected the OSPF capture | Completed |
+
+## 15. Repository Structure
+
+The GitHub repository contains the source code, project documentation, screenshots, logs and progress reports.
 
 ```text
 NetPhoenix/
@@ -401,46 +584,56 @@ NetPhoenix/
 │   ├── net-topology.png
 │   │
 │   ├── progress-report-1/
-│   │   ├── ospf-neighbors-before-failover.png
-│   │   ├── ospf-neighbors-after-failover.png
-│   │   ├── ping-before-failover.png
-│   │   └── ping-during-failover.png
 │   │
 │   ├── progress-report-2/
-│   │   ├── netmiko-both-routers.jpeg
-│   │   ├── normal-interface-monitoring.jpeg
-│   │   ├── python-failure-detection.jpeg
-│   │   ├── alternate-path-ping.jpeg
-│   │   └── ssh-connectivity-r1-r2.jpeg
 │   │
-│   └── progress-report-3/
-│       ├── automated-recovery.jpeg
-│       ├── failure-detection.jpeg
-│       ├── logging-output.jpeg
-│       ├── manual-failure-test.jpeg
-│       └── recovery-verification.jpeg
+│   ├── progress-report-3/
+│   │
+│   └── progress-report-4/
+│       ├── automated_recovery1.jpeg
+│       ├── automated_recovery2.jpeg
+│       ├── manual_link_failure.jpeg
+│       ├── netphoenix_log.jpeg
+│       ├── ospf_file_capture.jpeg
+│       └── wireshark_ospf_capture.jpeg
 │
 └── scripts/
     ├── failure_detection.py
     ├── monitor.py
-    └── netphoenix_test.py
+    ├── netphoenix_test.py
+    └── netphoenix_monitor.py
 ```
 
-## 14. Conclusion
+*Note: The filenames in this structure should match the actual files uploaded to GitHub.*
 
-The development of NetPhoenix has established a working virtual network with two VyOS routers, redundant links and OSPF routing.
+## 16. Conclusion
 
-SSH connectivity and Python-based router monitoring have also been implemented. Using Netmiko, the scripts can connect to both routers, retrieve OSPF information and monitor interface status.
+NetPhoenix was developed to demonstrate how network redundancy and Python automation can be used together to handle predefined network failures.
 
-The project has progressed from basic network configuration to failure detection, logging and automated recovery. During testing, the Python script successfully detected a disabled interface, performed the recovery action and verified that the interface returned to the UP state. Manual failure testing also confirmed that communication could continue through the alternate link.
+The project began with the creation of a virtual network using two VyOS routers and two independent Ethernet links. OSPF was configured to provide dynamic routing, while a separate management network was used for remote access.
 
-The next stage will focus on Wireshark analysis, additional testing and evaluating the performance of the recovery process.
+After the network configuration was completed, Python and Netmiko were used to establish SSH connections and monitor router interfaces. The failure detection script was tested by disabling a router interface manually. The script successfully detected the DOWN state and generated an alert.
+
+The automated recovery mechanism was then implemented. It connected to the affected router, removed the disabled interface configuration and verified the interface status after recovery.
+
+The alternate-path test also confirmed that communication could continue through the second link when the primary link was disabled.
+
+Finally, OSPF traffic was captured using tcpdump and inspected using Wireshark. Monitoring and recovery activities were also recorded in the project log file.
+
+Through this project, we gained practical experience with router configuration, OSPF, SSH, Python network automation, failure detection, recovery operations and packet analysis.
 
 ---
 
-**Project:** NetPhoenix – An Automated Self-Healing Network for Fault Detection and Recovery  
-**Project Type:** Final-Year Major Project (Group Project)  
-**Domain:** Computer Networks and Network Automation  
+## Project Information
+
+**Project Name:** NetPhoenix – An Automated Self-Healing Network for Fault Detection and Recovery
+
+**Project Type:** Final-Year Major Project (Group Project)
+
+**Domain:** Computer Networks and Network Automation
+
 **Repository:** [GitHub – NetPhoenix](https://github.com/gulpchronics/NetPhoenix)
 
-*This repository will be updated as implementation, testing and documentation continue.*
+**Development Environment:** EVE-NG, VyOS, VMware Workstation Pro, Python, Netmiko and Wireshark
+
+*This repository contains the implementation scripts, screenshots, logs and documentation created during the development and testing of NetPhoenix.*
