@@ -8,3 +8,702 @@
 2026-11-17 16:54:56,348 - INFO - Authentication (password) successful!
 2026-11-17 16:54:59,846 - INFO - R2: eth0 is UP. No recovery needed
 2026-11-17 16:55:02,050 - INFO - ========== NetPhoenix Finished ==========
+2026-12-01 12:31:21,081 - INFO - ========== NetPhoenix Started ==========
+2026-12-01 12:31:21,086 - INFO - Starting monitoring cycle...
+2026-12-01 12:31:21,086 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 12:31:31,111 - ERROR - R1: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: vyos 192.168.135.200:22
+
+
+2026-12-01 12:31:31,201 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 12:31:41,206 - ERROR - R2: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: vyos 192.168.135.201:22
+
+
+2026-12-01 12:31:41,212 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 12:31:51,213 - INFO - Starting monitoring cycle...
+2026-12-01 12:31:51,214 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 12:32:01,225 - ERROR - R1: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: vyos 192.168.135.200:22
+
+
+2026-12-01 12:32:01,230 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 12:32:11,235 - ERROR - R2: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: vyos 192.168.135.201:22
+
+
+2026-12-01 12:32:11,238 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 12:32:21,297 - INFO - Starting monitoring cycle...
+2026-12-01 12:32:21,300 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 12:32:31,309 - ERROR - R1: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: vyos 192.168.135.200:22
+
+
+2026-12-01 12:32:31,312 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 12:32:41,326 - ERROR - R2: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1175, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: vyos 192.168.135.201:22
+
+
+2026-12-01 12:32:41,331 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 12:32:51,332 - INFO - Starting monitoring cycle...
+2026-12-01 12:32:51,332 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 12:33:01,336 - WARNING - Monitoring stopped by user.
+2026-12-01 12:33:01,338 - INFO - ========== NetPhoenix Finished ==========
+2026-12-01 13:28:09,678 - INFO - ========== NetPhoenix Started ==========
+2026-12-01 13:28:09,683 - INFO - Starting monitoring cycle...
+2026-12-01 13:28:09,683 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:28:09,795 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:28:13,698 - INFO - Authentication (password) failed.
+2026-12-01 13:28:13,702 - ERROR - R1: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 779, in _auth
+    raise saved_exception
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: vyos 192.168.135.200:22
+
+
+Authentication failed.
+2026-12-01 13:28:13,853 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:28:13,966 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:28:16,863 - INFO - Authentication (password) failed.
+2026-12-01 13:28:16,864 - ERROR - R2: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 779, in _auth
+    raise saved_exception
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: vyos 192.168.135.201:22
+
+
+Authentication failed.
+2026-12-01 13:28:16,870 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 13:28:26,872 - INFO - Starting monitoring cycle...
+2026-12-01 13:28:26,872 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:28:26,937 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:28:30,822 - INFO - Authentication (password) failed.
+2026-12-01 13:28:30,824 - ERROR - R1: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 779, in _auth
+    raise saved_exception
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: vyos 192.168.135.200:22
+
+
+Authentication failed.
+2026-12-01 13:28:30,830 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:28:30,879 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:28:36,582 - INFO - Authentication (password) failed.
+2026-12-01 13:28:36,583 - ERROR - R2: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 779, in _auth
+    raise saved_exception
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: vyos 192.168.135.201:22
+
+
+Authentication failed.
+2026-12-01 13:28:36,586 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 13:28:46,587 - INFO - Starting monitoring cycle...
+2026-12-01 13:28:46,587 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:28:46,613 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:28:50,490 - INFO - Authentication (password) failed.
+2026-12-01 13:28:50,492 - ERROR - R1: Router monitoring failed.
+Traceback (most recent call last):
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 779, in _auth
+    raise saved_exception
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\transport.py", line 1534, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\paramiko\auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\bhumi\OneDrive\Desktop\netphenoix\netphoenix_monitor.py", line 53, in monitor_router
+    connection = ConnectHandler(
+        device_type=router["device_type"],
+    ...<2 lines>...
+        password=router["password"],
+    )
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\bhumi\AppData\Local\Programs\Python\Python313\Lib\site-packages\netmiko\base_connection.py", line 1190, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: vyos 192.168.135.200:22
+
+
+Authentication failed.
+2026-12-01 13:28:50,497 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:28:50,552 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:28:52,973 - WARNING - Monitoring stopped by user.
+2026-12-01 13:28:52,974 - INFO - ========== NetPhoenix Finished ==========
+2026-12-01 13:31:23,160 - INFO - ========== NetPhoenix Started ==========
+2026-12-01 13:31:23,161 - INFO - Starting monitoring cycle...
+2026-12-01 13:31:23,162 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:31:23,223 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:31:24,263 - INFO - Authentication (password) successful!
+2026-12-01 13:31:27,801 - INFO - R1: eth0 is UP. No recovery needed.
+2026-12-01 13:31:30,019 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:31:30,102 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:31:30,890 - INFO - Authentication (password) successful!
+2026-12-01 13:31:34,490 - INFO - R2: eth0 is UP. No recovery needed.
+2026-12-01 13:31:36,695 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 13:31:46,700 - INFO - Starting monitoring cycle...
+2026-12-01 13:31:46,706 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:31:46,761 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:31:47,792 - INFO - Authentication (password) successful!
+2026-12-01 13:31:51,336 - INFO - R1: eth0 is UP. No recovery needed.
+2026-12-01 13:31:53,558 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:31:53,619 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:31:54,402 - INFO - Authentication (password) successful!
+2026-12-01 13:31:54,616 - WARNING - Monitoring stopped by user.
+2026-12-01 13:31:54,618 - INFO - ========== NetPhoenix Finished ==========
+2026-12-01 13:34:11,104 - INFO - ========== NetPhoenix Started ==========
+2026-12-01 13:34:11,107 - INFO - Starting monitoring cycle...
+2026-12-01 13:34:11,108 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:34:11,172 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:34:12,202 - INFO - Authentication (password) successful!
+2026-12-01 13:34:15,597 - WARNING - ALERT: R1 eth0 is DOWN!
+2026-12-01 13:34:15,598 - INFO - Starting automated recovery on R1
+2026-12-01 13:34:21,942 - INFO - Recovery output:
+configure
+[?2004l
+[?2004h[edit]delete interfaces ethernet eth0 disable
+[?2004l
+[?2004h[edit]
+vyos@R1# commit
+[?2004l
+[?2004h[edit]
+vyos@R1# 
+2026-12-01 13:34:24,106 - ERROR - Recovery unsuccessful: R1 eth0 is still DOWN
+2026-12-01 13:34:32,915 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:34:32,948 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:34:33,373 - INFO - Authentication (password) successful!
+2026-12-01 13:34:36,605 - INFO - R2: eth0 is UP. No recovery needed.
+2026-12-01 13:34:38,809 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 13:34:48,811 - INFO - Starting monitoring cycle...
+2026-12-01 13:34:48,819 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:34:48,870 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:34:49,901 - INFO - Authentication (password) successful!
+2026-12-01 13:34:50,500 - WARNING - Monitoring stopped by user.
+2026-12-01 13:34:50,504 - INFO - ========== NetPhoenix Finished ==========
+2026-12-01 13:39:40,711 - INFO - ========== NetPhoenix Started ==========
+2026-12-01 13:39:40,711 - INFO - Starting monitoring cycle...
+2026-12-01 13:39:40,711 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:39:40,732 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:39:41,272 - INFO - Authentication (password) successful!
+2026-12-01 13:39:45,800 - INFO - R1: SSH connection successful
+2026-12-01 13:39:46,412 - INFO - R1: eth0 is UP. No recovery needed.
+2026-12-01 13:39:48,614 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:39:48,636 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:39:49,058 - INFO - Authentication (password) successful!
+2026-12-01 13:39:53,623 - INFO - R2: SSH connection successful
+2026-12-01 13:39:54,246 - INFO - R2: eth0 is UP. No recovery needed.
+2026-12-01 13:39:56,448 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 13:40:02,890 - WARNING - Monitoring stopped by user
+2026-12-01 13:40:02,890 - INFO - ========== NetPhoenix Finished ==========
+2026-12-01 13:41:34,994 - INFO - ========== NetPhoenix Started ==========
+2026-12-01 13:41:34,995 - INFO - Starting monitoring cycle...
+2026-12-01 13:41:34,995 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 13:41:35,009 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:41:35,542 - INFO - Authentication (password) successful!
+2026-12-01 13:41:40,048 - INFO - R1: SSH connection successful
+2026-12-01 13:41:40,620 - WARNING - ALERT: R1 eth0 is DOWN!
+2026-12-01 13:41:40,620 - INFO - Automated recovery enabled for R1
+2026-12-01 13:41:40,620 - INFO - Starting automated recovery on R1
+2026-12-01 13:41:45,969 - INFO - Recovery command output:
+configure
+[?2004l
+[?2004h[edit]delete interfaces ethernet eth0 disable
+[?2004l
+[?2004h[edit]
+vyos@R1# commit
+[?2004l
+[?2004h[edit]
+vyos@R1# save
+[?2004l
+[?2004h[edit]
+vyos@R1# 
+2026-12-01 13:41:58,358 - INFO - Recovery verification output:
+[?2004l
+eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 50:00:00:01:00:00 brd ff:ff:ff:ff:ff:ff
+    altname enp0s2
+    altname ens2
+    inet 10.0.12.1/30 brd 10.0.12.3 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5200:ff:fe01:0/64 scope link 
+       valid_lft forever preferred_lft forever
+
+    RX:  bytes  packets  errors  dropped  overrun       mcast
+          8666      105       0        0        0           0
+    TX:  bytes  packets  errors  dropped  carrier  collisions
+         12506      143       0        0        0           0
+2026-12-01 13:41:58,358 - INFO - SUCCESS: R1 eth0 has been restored!
+2026-12-01 13:42:00,562 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 13:42:00,575 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 13:42:00,986 - INFO - Authentication (password) successful!
+2026-12-01 13:42:05,520 - INFO - R2: SSH connection successful
+2026-12-01 13:42:06,101 - INFO - R2: eth0 is UP. No recovery needed.
+2026-12-01 13:42:08,305 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 13:42:10,579 - WARNING - Monitoring stopped by user
+2026-12-01 13:42:10,580 - INFO - ========== NetPhoenix Finished ==========
+2026-12-01 14:19:05,364 - INFO - ========== NetPhoenix Started ==========
+2026-12-01 14:19:05,367 - INFO - Starting monitoring cycle...
+2026-12-01 14:19:05,368 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 14:19:05,404 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 14:19:05,957 - INFO - Authentication (password) successful!
+2026-12-01 14:19:10,535 - INFO - R1: SSH connection successful
+2026-12-01 14:19:11,199 - INFO - R1: eth0 is UP. No recovery needed.
+2026-12-01 14:19:13,403 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 14:19:13,439 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 14:19:13,852 - INFO - Authentication (password) successful!
+2026-12-01 14:19:18,475 - INFO - R2: SSH connection successful
+2026-12-01 14:19:19,128 - INFO - R2: eth0 is UP. No recovery needed.
+2026-12-01 14:19:21,333 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 14:19:31,334 - INFO - Starting monitoring cycle...
+2026-12-01 14:19:31,336 - INFO - Checking R1 (192.168.135.200)
+2026-12-01 14:19:31,349 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 14:19:31,885 - INFO - Authentication (password) successful!
+2026-12-01 14:19:36,402 - INFO - R1: SSH connection successful
+2026-12-01 14:19:36,982 - INFO - R1: eth0 is UP. No recovery needed.
+2026-12-01 14:19:39,185 - INFO - Checking R2 (192.168.135.201)
+2026-12-01 14:19:39,208 - INFO - Connected (version 2.0, client OpenSSH_9.2p1)
+2026-12-01 14:19:39,628 - INFO - Authentication (password) successful!
+2026-12-01 14:19:44,146 - INFO - R2: SSH connection successful
+2026-12-01 14:19:44,728 - INFO - R2: eth0 is UP. No recovery needed.
+2026-12-01 14:19:46,930 - INFO - Monitoring cycle completed. Next check in 10 seconds.
+2026-12-01 14:19:51,035 - WARNING - Monitoring stopped by user
+2026-12-01 14:19:51,036 - INFO - ========== NetPhoenix Finished ==========
